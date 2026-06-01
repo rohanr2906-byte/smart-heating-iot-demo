@@ -1,11 +1,11 @@
 timestamp,room,temperature_c
-2026-06-01 08:00,Living Room,18.5
-2026-06-01 08:15,Living Room,19.0
-2026-06-01 08:30,Living Room,19.8
-2026-06-01 08:45,Living Room,20.4
-2026-06-01 09:00,Living Room,21.1
-2026-06-01 09:15,Living Room,21.8
-2026-06-01 09:30,Living Room,20.9
-2026-06-01 09:45,Living Room,20.2
-2026-06-01 10:00,Living Room,19.6
-2026-06-01 10:15,Living Room,18.9
+2026-06-01 08:00,Living Room,20.1
+2026-06-01 08:15,Living Room,21.8
+2026-06-01 08:00,Garden,19.4
+2026-06-01 08:15,Garden,20.8
+2026-06-01 08:00,Kitchen,20.7
+2026-06-01 08:15,Kitchen,21.6
+2026-06-01 08:00,Bedroom,20.3
+2026-06-01 08:15,Bedroom,21.2
+2026-06-01 08:00,Parking,18.9
+2026-06-01 08:15,Parking,20.6

@@ -14,7 +14,7 @@
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1250px;
             margin: auto;
             background: white;
             padding: 25px;
@@ -32,13 +32,13 @@
         }
 
         .cards {
-            display: flex;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
             gap: 15px;
             margin-bottom: 25px;
         }
 
         .card {
-            flex: 1;
             padding: 18px;
             border-radius: 14px;
             background: #eef2ff;
@@ -47,12 +47,24 @@
 
         .card h2 {
             margin: 0;
-            font-size: 32px;
+            font-size: 28px;
         }
 
         .card p {
             margin: 5px 0 0;
             color: #4b5563;
+            font-size: 14px;
+        }
+
+        .chart-section {
+            margin-top: 30px;
+        }
+
+        .chart {
+            width: 100%;
+            border-radius: 14px;
+            margin: 15px 0 25px;
+            border: 1px solid #e5e7eb;
         }
 
         table {
@@ -63,9 +75,9 @@
 
         th, td {
             border-bottom: 1px solid #e5e7eb;
-            padding: 12px;
+            padding: 10px;
             text-align: left;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         th {
@@ -82,13 +94,23 @@
             color: #16a34a;
             font-weight: bold;
         }
+
+        .note {
+            background: #f9fafb;
+            border-left: 4px solid #2563eb;
+            padding: 12px;
+            margin-top: 20px;
+            color: #374151;
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>Smart Heating IoT Dashboard</h1>
         <p class="subtitle">
-            Simulated IoT-based heating control system using temperature readings, threshold logic, and CSV logging.
+            Multi-zone smart heating simulation using CSV temperature readings,
+            hysteresis control logic, energy estimation, and dashboard visualization.
         </p>
 
         <div class="cards">
@@ -97,23 +119,50 @@
                 <p>Total Readings</p>
             </div>
             <div class="card">
-                <h2>8</h2>
-                <p>Heating ON</p>
+                <h2>5</h2>
+                <p>Control Zones</p>
             </div>
             <div class="card">
-                <h2>2</h2>
-                <p>Heating OFF</p>
+                <h2>7</h2>
+                <p>Heating ON Events</p>
+            </div>
+            <div class="card">
+                <h2>3</h2>
+                <p>Heating OFF Events</p>
+            </div>
+            <div class="card">
+                <h2>3.5</h2>
+                <p>Total Energy Used kWh</p>
             </div>
         </div>
 
+        <div class="note">
+            Control zones used in this simulation:
+            Bedroom, Garden, Kitchen, Living Room, Parking
+        </div>
+
+        <div class="chart-section">
+            <h2>Multi-Zone Temperature Trend</h2>
+            <img class="chart" src="temperature_trend.png" alt="Multi-zone temperature trend chart">
+        </div>
+
+        <div class="chart-section">
+            <h2>Latest Temperature by Room</h2>
+            <img class="chart" src="latest_temperature_by_room.png" alt="Latest temperature by room chart">
+        </div>
+
+        <h2>Heating Control Log</h2>
         <table>
             <thead>
                 <tr>
                     <th>Timestamp</th>
-                    <th>Room</th>
+                    <th>Room / Zone</th>
                     <th>Temperature</th>
-                    <th>Target</th>
+                    <th>ON Threshold</th>
+                    <th>OFF Threshold</th>
                     <th>Heating State</th>
+                    <th>Energy Used</th>
+                    <th>Zone Total Energy</th>
                     <th>Control Action</th>
                 </tr>
             </thead>
@@ -122,91 +171,121 @@
         <tr>
             <td>2026-06-01 08:00</td>
             <td>Living Room</td>
-            <td>18.5 °C</td>
-            <td>21.0 °C</td>
+            <td>20.1 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
             <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
+            <td>0.5 kWh</td>
+            <td>0.5 kWh</td>
+            <td>Heating activated because temperature is below ON threshold</td>
         </tr>
         
         <tr>
             <td>2026-06-01 08:15</td>
             <td>Living Room</td>
-            <td>19.0 °C</td>
-            <td>21.0 °C</td>
-            <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
-        </tr>
-        
-        <tr>
-            <td>2026-06-01 08:30</td>
-            <td>Living Room</td>
-            <td>19.8 °C</td>
-            <td>21.0 °C</td>
-            <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
-        </tr>
-        
-        <tr>
-            <td>2026-06-01 08:45</td>
-            <td>Living Room</td>
-            <td>20.4 °C</td>
-            <td>21.0 °C</td>
-            <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
-        </tr>
-        
-        <tr>
-            <td>2026-06-01 09:00</td>
-            <td>Living Room</td>
-            <td>21.1 °C</td>
-            <td>21.0 °C</td>
-            <td class="off">OFF</td>
-            <td>Heating deactivated because target temperature is reached</td>
-        </tr>
-        
-        <tr>
-            <td>2026-06-01 09:15</td>
-            <td>Living Room</td>
             <td>21.8 °C</td>
-            <td>21.0 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
             <td class="off">OFF</td>
-            <td>Heating deactivated because target temperature is reached</td>
+            <td>0.0 kWh</td>
+            <td>0.5 kWh</td>
+            <td>Heating deactivated because temperature reached OFF threshold</td>
         </tr>
         
         <tr>
-            <td>2026-06-01 09:30</td>
-            <td>Living Room</td>
-            <td>20.9 °C</td>
-            <td>21.0 °C</td>
+            <td>2026-06-01 08:00</td>
+            <td>Garden</td>
+            <td>19.4 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
             <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
+            <td>0.5 kWh</td>
+            <td>0.5 kWh</td>
+            <td>Heating activated because temperature is below ON threshold</td>
         </tr>
         
         <tr>
-            <td>2026-06-01 09:45</td>
-            <td>Living Room</td>
-            <td>20.2 °C</td>
-            <td>21.0 °C</td>
+            <td>2026-06-01 08:15</td>
+            <td>Garden</td>
+            <td>20.8 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
             <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
+            <td>0.5 kWh</td>
+            <td>1.0 kWh</td>
+            <td>Heating remains ON inside hysteresis band</td>
         </tr>
         
         <tr>
-            <td>2026-06-01 10:00</td>
-            <td>Living Room</td>
-            <td>19.6 °C</td>
-            <td>21.0 °C</td>
+            <td>2026-06-01 08:00</td>
+            <td>Kitchen</td>
+            <td>20.7 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
+            <td class="off">OFF</td>
+            <td>0.0 kWh</td>
+            <td>0.0 kWh</td>
+            <td>Heating remains OFF inside hysteresis band</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:15</td>
+            <td>Kitchen</td>
+            <td>21.6 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
+            <td class="off">OFF</td>
+            <td>0.0 kWh</td>
+            <td>0.0 kWh</td>
+            <td>Heating deactivated because temperature reached OFF threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:00</td>
+            <td>Bedroom</td>
+            <td>20.3 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
             <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
+            <td>0.5 kWh</td>
+            <td>0.5 kWh</td>
+            <td>Heating activated because temperature is below ON threshold</td>
         </tr>
         
         <tr>
-            <td>2026-06-01 10:15</td>
-            <td>Living Room</td>
+            <td>2026-06-01 08:15</td>
+            <td>Bedroom</td>
+            <td>21.2 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
+            <td class="on">ON</td>
+            <td>0.5 kWh</td>
+            <td>1.0 kWh</td>
+            <td>Heating remains ON inside hysteresis band</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:00</td>
+            <td>Parking</td>
             <td>18.9 °C</td>
-            <td>21.0 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
             <td class="on">ON</td>
-            <td>Heating activated because room temperature is below threshold</td>
+            <td>0.5 kWh</td>
+            <td>0.5 kWh</td>
+            <td>Heating activated because temperature is below ON threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:15</td>
+            <td>Parking</td>
+            <td>20.6 °C</td>
+            <td>20.5 °C</td>
+            <td>21.5 °C</td>
+            <td class="on">ON</td>
+            <td>0.5 kWh</td>
+            <td>1.0 kWh</td>
+            <td>Heating remains ON inside hysteresis band</td>
         </tr>
         
             </tbody>
