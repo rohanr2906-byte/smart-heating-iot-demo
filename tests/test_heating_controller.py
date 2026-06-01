@@ -6,7 +6,29 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_PATH = PROJECT_ROOT / "src"
 sys.path.insert(0, str(SRC_PATH))
 
-from heating_controller import decide_heating_state, estimate_energy_usage
+from heating_controller import (
+    decide_heating_state,
+    estimate_energy_usage,
+    get_heating_profile
+)
+
+
+def test_day_profile_selected_at_8_am():
+    profile = get_heating_profile("2026-06-01 08:00")
+
+    assert profile["profile_name"] == "DAY"
+    assert profile["target_temperature_c"] == 21.0
+    assert profile["heating_on_threshold_c"] == 20.5
+    assert profile["heating_off_threshold_c"] == 21.5
+
+
+def test_night_profile_selected_at_10_pm():
+    profile = get_heating_profile("2026-06-01 22:15")
+
+    assert profile["profile_name"] == "NIGHT"
+    assert profile["target_temperature_c"] == 18.0
+    assert profile["heating_on_threshold_c"] == 17.5
+    assert profile["heating_off_threshold_c"] == 18.5
 
 
 def test_heating_turns_on_below_on_threshold():

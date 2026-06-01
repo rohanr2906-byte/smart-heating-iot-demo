@@ -1,12 +1,12 @@
 # Smart Heating IoT Demo
 
-This project demonstrates a simulated multi-zone smart heating control system using Python, CSV-based temperature readings, hysteresis control logic, energy usage estimation, automated tests, CSV logging, and a simple HTML dashboard.
+This project demonstrates a simulated multi-zone smart heating control system using Python, CSV-based temperature readings, automatic day/night heating profiles, hysteresis control logic, energy usage estimation, automated tests, CSV logging, GitHub Actions CI, and a simple HTML dashboard.
 
 ## Project Objective
 
 The objective of this project is to demonstrate basic IoT, energy management, and control logic concepts using Python.
 
-The system reads temperature values from a CSV file, applies heating ON/OFF decision-making for multiple zones, logs the output to a CSV file, estimates energy usage, and generates a dashboard with charts and control results.
+The system reads temperature values from a CSV file, applies heating ON/OFF decision-making for multiple zones, automatically selects day or night heating profiles based on timestamp, logs the output to a CSV file, estimates energy usage, and generates a dashboard with charts and control results.
 
 ## Use Case
 
@@ -26,23 +26,41 @@ Each zone has its own heating state and energy usage calculation.
 
 The project uses hysteresis-based heating control.
 
-Instead of switching heating ON/OFF at one exact temperature, two thresholds are used:
+Instead of switching heating ON/OFF at one exact temperature, separate ON and OFF thresholds are used.
+
+This avoids frequent ON/OFF switching around the target temperature.
+
+## Automatic Day/Night Heating Profiles
+
+This project includes automatic scheduling for day and night heating profiles.
+
+The heating profile is selected automatically based on the timestamp of each temperature reading.
+
+### Day Profile
 
 ```text
-Heating ON Threshold  = 20.5 °C
-Heating OFF Threshold = 21.5 °C
-Target Temperature    = 21.0 °C
+Active Time: 06:00 - 21:59
+Target Temperature: 21.0 °C
+Heating ON Threshold: 20.5 °C
+Heating OFF Threshold: 21.5 °C
 ```
 
-Decision logic:
+### Night Profile
+
+```text
+Active Time: 22:00 - 05:59
+Target Temperature: 18.0 °C
+Heating ON Threshold: 17.5 °C
+Heating OFF Threshold: 18.5 °C
+```
+
+## Heating Decision Logic
 
 | Condition | Heating State |
 |---|---|
-| Temperature below 20.5 °C | Heating ON |
-| Temperature equal to or above 21.5 °C | Heating OFF |
-| Temperature between 20.5 °C and 21.5 °C | Keep previous heating state |
-
-This avoids frequent ON/OFF switching around the target temperature.
+| Temperature below ON threshold | Heating ON |
+| Temperature equal to or above OFF threshold | Heating OFF |
+| Temperature between ON and OFF threshold | Keep previous heating state |
 
 ## Energy Estimation
 
@@ -66,11 +84,14 @@ For every interval where heating is ON, the estimated energy usage is calculated
 - Python
 - CSV data handling
 - IoT-style data simulation
+- Multi-zone heating control
+- Automatic day/night scheduling
 - Hysteresis control logic
 - Energy usage estimation
 - Matplotlib
 - HTML dashboard
 - pytest
+- GitHub Actions
 - Git
 - GitHub
 
@@ -97,6 +118,10 @@ smart-heating-iot-demo
 │   ├── temperature_trend.png
 │   └── latest_temperature_by_room.png
 │
+├── .github
+│   └── workflows
+│       └── python-tests.yml
+│
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -115,9 +140,9 @@ Example input:
 ```csv
 timestamp,room,temperature_c
 2026-06-01 08:00,Living Room,20.1
-2026-06-01 08:15,Living Room,21.8
+2026-06-01 22:15,Living Room,18.2
 2026-06-01 08:00,Garden,19.4
-2026-06-01 08:15,Garden,20.8
+2026-06-01 22:15,Garden,17.2
 ```
 
 ## Output Log
@@ -133,6 +158,7 @@ The log contains:
 - Timestamp
 - Room / zone
 - Temperature
+- Heating profile
 - Target temperature
 - Heating ON threshold
 - Heating OFF threshold
@@ -166,6 +192,8 @@ This project includes pytest-based unit tests for the heating control logic.
 
 Test coverage includes:
 
+- Day profile selection
+- Night profile selection
 - Heating turns ON below ON threshold
 - Heating turns OFF above OFF threshold
 - Heating remains ON inside hysteresis band
@@ -182,8 +210,31 @@ python -m pytest
 Expected result:
 
 ```text
-6 passed
+8 passed
 ```
+
+## GitHub Actions CI
+
+This project includes a GitHub Actions workflow for automated test execution.
+
+The workflow runs automatically when code is pushed to the `main` branch or when a pull request is opened.
+
+The CI workflow performs the following steps:
+
+- Checks out the repository code
+- Sets up Python
+- Installs project dependencies
+- Runs the heating controller
+- Generates the dashboard
+- Runs pytest automated tests
+
+Workflow file:
+
+```text
+.github/workflows/python-tests.yml
+```
+
+After pushing to GitHub, the test result can be checked in the repository **Actions** tab.
 
 ## How to Run
 
@@ -205,6 +256,12 @@ Generate the dashboard:
 python src/generate_dashboard.py
 ```
 
+Run automated tests:
+
+```bash
+python -m pytest
+```
+
 Open the dashboard:
 
 ```text
@@ -214,14 +271,14 @@ dashboard/index.html
 ## Example Console Output
 
 ```text
-SMART HEATING IOT DEMO - MULTI-ZONE CONSOLE DASHBOARD
-Target Temperature: 21.0 °C
-Heating ON Threshold: 20.5 °C
-Heating OFF Threshold: 21.5 °C
-Heater Power per Zone: 2.0 kW
-Living Room  | Temperature: 20.1 °C | Heating: ON
-Garden       | Temperature: 19.4 °C | Heating: ON
-Kitchen      | Temperature: 21.6 °C | Heating: OFF
+SMART HEATING IOT DEMO - MULTI-ZONE DAY/NIGHT CONTROL DASHBOARD
+Day Profile   : 06:00 - 21:59 | Target 21.0 °C | ON below 20.5 °C | OFF above 21.5 °C
+Night Profile : 22:00 - 05:59 | Target 18.0 °C | ON below 17.5 °C | OFF above 18.5 °C
+
+2026-06-01 08:00 | Living Room  | Profile: DAY   | Temp: 20.1 °C | Heating: ON
+2026-06-01 22:15 | Living Room  | Profile: NIGHT | Temp: 18.2 °C | Heating: ON
+2026-06-01 08:00 | Garden       | Profile: DAY   | Temp: 19.4 °C | Heating: ON
+2026-06-01 22:15 | Garden       | Profile: NIGHT | Temp: 17.2 °C | Heating: ON
 ```
 
 ## Project Outcome
@@ -230,6 +287,7 @@ This project demonstrates:
 
 - IoT-style sensor data simulation
 - Multi-zone heating control
+- Automatic day/night heating profile selection
 - Hysteresis-based control logic
 - Heating ON/OFF decision-making
 - Energy usage estimation
@@ -237,6 +295,7 @@ This project demonstrates:
 - Temperature trend visualization
 - Dashboard generation
 - pytest-based logic validation
+- GitHub Actions automated test execution
 - GitHub-based technical documentation
 
 ## Future Improvements
@@ -246,5 +305,5 @@ This project demonstrates:
 - Add Flask or Streamlit live dashboard
 - Add database storage
 - Add user-configurable temperature thresholds
-- Add automatic scheduling for day/night heating profiles
-- Add GitHub Actions for automated test execution
+- Add automatic day/night schedule configuration from a JSON file
+- Add weekly energy consumption summary
