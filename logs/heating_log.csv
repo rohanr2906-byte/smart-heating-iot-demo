@@ -1,0 +1,11 @@
+timestamp,room,temperature_c,target_temperature_c,heating_state,control_action
+2026-06-01 08:00,Living Room,18.5,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 08:15,Living Room,19.0,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 08:30,Living Room,19.8,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 08:45,Living Room,20.4,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 09:00,Living Room,21.1,21.0,OFF,Heating deactivated because target temperature is reached
+2026-06-01 09:15,Living Room,21.8,21.0,OFF,Heating deactivated because target temperature is reached
+2026-06-01 09:30,Living Room,20.9,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 09:45,Living Room,20.2,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 10:00,Living Room,19.6,21.0,ON,Heating activated because room temperature is below threshold
+2026-06-01 10:15,Living Room,18.9,21.0,ON,Heating activated because room temperature is below threshold

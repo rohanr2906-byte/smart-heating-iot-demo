@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Heating IoT Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 18px;
+            border-radius: 14px;
+            background: #eef2ff;
+            text-align: center;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .card p {
+            margin: 5px 0 0;
+            color: #4b5563;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #111827;
+            color: white;
+        }
+
+        .on {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .off {
+            color: #16a34a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Smart Heating IoT Dashboard</h1>
+        <p class="subtitle">
+            Simulated IoT-based heating control system using temperature readings, threshold logic, and CSV logging.
+        </p>
+
+        <div class="cards">
+            <div class="card">
+                <h2>10</h2>
+                <p>Total Readings</p>
+            </div>
+            <div class="card">
+                <h2>8</h2>
+                <p>Heating ON</p>
+            </div>
+            <div class="card">
+                <h2>2</h2>
+                <p>Heating OFF</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Room</th>
+                    <th>Temperature</th>
+                    <th>Target</th>
+                    <th>Heating State</th>
+                    <th>Control Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td>2026-06-01 08:00</td>
+            <td>Living Room</td>
+            <td>18.5 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:15</td>
+            <td>Living Room</td>
+            <td>19.0 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:30</td>
+            <td>Living Room</td>
+            <td>19.8 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 08:45</td>
+            <td>Living Room</td>
+            <td>20.4 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 09:00</td>
+            <td>Living Room</td>
+            <td>21.1 °C</td>
+            <td>21.0 °C</td>
+            <td class="off">OFF</td>
+            <td>Heating deactivated because target temperature is reached</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 09:15</td>
+            <td>Living Room</td>
+            <td>21.8 °C</td>
+            <td>21.0 °C</td>
+            <td class="off">OFF</td>
+            <td>Heating deactivated because target temperature is reached</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 09:30</td>
+            <td>Living Room</td>
+            <td>20.9 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 09:45</td>
+            <td>Living Room</td>
+            <td>20.2 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 10:00</td>
+            <td>Living Room</td>
+            <td>19.6 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+        <tr>
+            <td>2026-06-01 10:15</td>
+            <td>Living Room</td>
+            <td>18.9 °C</td>
+            <td>21.0 °C</td>
+            <td class="on">ON</td>
+            <td>Heating activated because room temperature is below threshold</td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
